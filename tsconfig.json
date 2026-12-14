@@ -1,15 +1,18 @@
 {
   "compilerOptions": {
     "target": "es2017",
-    "module": "commonjs",
+    "module": "es6",
+    "moduleResolution": "node",
+    "types": [],
     "outDir": "dist",
     "strict": true,
     "declaration": true,
   },
   "include": [
-    "**/*.ts"
+    "./**/*.ts"
   ],
   "exclude": [
-    "dist"
+    "./dist/**/*",
+    "../../node_modules/**/*"
   ]
 }

@@ -4,4 +4,4 @@ all:
 	tsc
 
 clean:
-	rm -r dist
+	rm -rf ./dist
