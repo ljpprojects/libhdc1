@@ -23,7 +23,7 @@ export type HDC1Settings = {
  * A mode the game can be in.
  * The mode dictates what happens when the user performs actions.
  */
-export enum Mode {
+export enum HDC1Mode {
   /**
    * In TRANSITION_MODE, purchased assets are saved to a temporary save of the
    * new edition (coming from a save of an old edition). Once TRANSITION_MODE is
