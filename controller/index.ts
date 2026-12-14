@@ -1,3 +1,5 @@
+import type { HDC1Settings } from "..";
+
 export type lmnop = void;
 
 /** Controller responses (to INTERNAL instance requests) */
@@ -46,16 +48,16 @@ export type ControllerNotifRouteRes = {
   wasTimedOut: boolean,
 };
 
-export type ControllerSettingsRes<S> = {
+export type ControllerSettingsRes = {
   kind: "settings",
-  newSettings: S,
+  newSettings: HDC1Settings,
 };
 
-export type ControllerMessageRes<Settings>
+export type ControllerMessageRes
   = ControllerPlaytimeRes
   | ControllerRngRes
   | ControllerGenIncreaseRes
   | ControllerGenBuyabilityRes
   | ControllerNotifRouteRes
-  | ControllerSettingsRes<Settings>
+  | ControllerSettingsRes
   ;
