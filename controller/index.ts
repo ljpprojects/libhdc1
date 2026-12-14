@@ -53,6 +53,10 @@ export type ControllerSettingsRes = {
   newSettings: HDC1Settings,
 };
 
+export type ControllerPingAckRes = {
+  kind: "pingack",
+};
+
 export type ControllerMessageRes
   = ControllerPlaytimeRes
   | ControllerRngRes
@@ -60,4 +64,5 @@ export type ControllerMessageRes
   | ControllerGenBuyabilityRes
   | ControllerNotifRouteRes
   | ControllerSettingsRes
+  | ControllerPingAckRes
   ;
