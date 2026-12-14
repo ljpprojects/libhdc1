@@ -1,7 +1,7 @@
 .PHONY: all clean
 
 all:
-	tsc
+	bun run tsc
 
 clean:
 	rm -rf ./dist

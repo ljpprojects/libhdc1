@@ -1,0 +1,8 @@
+{
+  "name": "libhdc1",
+  "module": "index.ts",
+  "type": "module",
+  "devDependencies": {
+    "typescript": "^7"
+  }
+}

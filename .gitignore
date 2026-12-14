@@ -4,3 +4,6 @@
 
 # Build files
 dist
+
+# node
+node_modules
