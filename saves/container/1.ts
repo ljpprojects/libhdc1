@@ -16,8 +16,8 @@ export const createContainer1 = (data: {
   saveLen: number,
   headerLen: number,
   data1Len: number,
-  data1: Uint8Array,
-  save: Uint8Array,
+  data1: Uint8Array<ArrayBuffer>,
+  save: Uint8Array<ArrayBuffer>,
 }) => {
   const { magic, saveLen, headerLen, data1Len, data1, save } = data;
 
@@ -37,13 +37,16 @@ export const createContainer1 = (data: {
   return arr;
 };
 
+export const readContainer1Magic =
+    (arr: Uint8Array<ArrayBuffer>): Uint8Array<ArrayBuffer> => arr.slice(4, 12);
+
 export const readContainer1 = (arr: Uint8Array): {
   magic: Uint8Array,
   saveLen: number,
   headerLen: number,
   data1Len: number,
-  data1: Uint8Array,
-  save: Uint8Array,
+  data1: Uint8Array<ArrayBuffer>,
+  save: Uint8Array<ArrayBuffer>,
 } => {
   const view = new DataView(arr.buffer, arr.byteOffset, arr.byteLength);
 

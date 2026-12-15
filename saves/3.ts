@@ -48,9 +48,10 @@ export type HDC3SaveData = {
 
 export const encode3Save = (save: HDC3SaveData): string => {
   const json = JSON.stringify(save);
-  const encoder = new TextEncoder();
-  // @ts-ignore (I would add a tsconfig set to a modern JS version but)
-  const encoded = encoder.encode(json).toBase64();
-
-  return encoded;
+  return btoa(json);
 };
+
+export const decode3Save = (b64: string): HDC3SaveData => {
+  const json = atob(b64);
+  return JSON.parse(json) as HDC3SaveData;
+}

@@ -1,5 +1,5 @@
-import { HDC1Settings } from "..";
-import { createContainer1 } from "./container/1";
+import {HDC1Settings} from "..";
+import {createContainer1, readContainer1} from "./container/1";
 
 export type HDC3Dot1LoanData = {
   name: string,
@@ -144,7 +144,7 @@ export const encode3Dot1Save = async (
     name: "SHA-256",
   }, saveData));
 
-  const containerData = createContainer1({
+  return createContainer1({
     magic: HDC1_3_1_MAGIC,
     saveLen: saveData.byteLength,
     headerLen: HDC1_3_1_HEADER_LEN,
@@ -152,6 +152,39 @@ export const encode3Dot1Save = async (
     data1: checksum,
     save: new Uint8Array(saveData),
   });
-
-  return containerData;
 };
+
+export const decode3Dot1Save = async (container1: Uint8Array): Promise<[
+  HDC3Dot1SaveHeader,
+  HDC3Dot1SaveData
+] | null> => {
+  const  {
+    magic: _magic, // If we are here then we know the magic was the 3.1 magic
+    saveLen,
+    headerLen: _headerLen,
+    data1Len: _data1Len,
+    data1,
+    save,
+  }  = readContainer1(container1);
+
+  // Verify checksum
+  const checksum = new Uint8Array(await crypto.subtle.digest({
+    name: "SHA-256",
+  }, save));
+
+  if (checksum.some((b, i) => data1[i] !== b)) {
+    return null; // Checksums do not match!
+  }
+
+  const header: HDC3Dot1SaveHeader = {
+    saveLen,
+    checksum: data1,
+  };
+
+  const ss = new Blob([save]).stream();
+  const cs = ss.pipeThrough(new DecompressionStream("deflate-raw"));
+  const res = new Response(cs);
+  const saveData = await res.json() as HDC3Dot1SaveData;
+
+  return [header, saveData];
+}
