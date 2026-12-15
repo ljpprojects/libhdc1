@@ -11,3 +11,7 @@ export type InstanceErrorAbbrev
   | "EIRUL" // Rule violation
   | "EITIM" // Instance timeout
   | "EIMSG" // Invalid message
+  | "EIIGN" // Message ignored (in HDC1, no listeners were attached for that message)
+
+export type MsgIgnoredReason
+  = "NLSTN" // No listener was attached to that message kind

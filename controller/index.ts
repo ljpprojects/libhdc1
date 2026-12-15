@@ -1,6 +1,57 @@
 import type { HDC1Settings } from "..";
+import {MsgIgnoredReason} from "./error";
 
-export type lmnop = void;
+/** Instance responses (to OVERRIDE controller requests or some errors) **/
+
+export type InstancePassiveIncRes = {
+  kind: "passiveinc",
+  hdps: number | null, // null if we set the hdps
+};
+
+export type InstanceActiveIncRes = {
+  kind: "activeinc",
+  hds: number | null, // null if we set the hds
+};
+
+// TODO: D&MMS
+
+export type InstancePriceIncRes = {
+  kind: "priceinc",
+  rate: number | null, // null if we set the rate
+};
+
+export type InstanceGenPriceRes = {
+  kind: "genprice",
+  price: number | null, // null if we set the price
+};
+
+export type InstanceGenBuyabilityRes = {
+  kind: "genbuyabilitymod",
+  buyability: boolean | null, // null if we set the buyability
+};
+
+// ControllerGenBuyabilityRstMsg has no specialised response, it will just be acknowledged
+
+export type InstanceMsgIgnoredRes<ReqKind> = {
+  kind: "msgignored",
+  ignored: ReqKind,
+  reason: MsgIgnoredReason,
+};
+
+export type InstanceMsgAckRes<ReqKind> = {
+  kind: "ack",
+  acknowledged: ReqKind,
+};
+
+export type InstanceMessageRes<ReqKind>
+  = InstancePassiveIncRes
+  | InstanceActiveIncRes
+  | InstancePriceIncRes
+  | InstanceGenPriceRes
+  | InstanceGenBuyabilityRes
+  | InstanceMsgIgnoredRes<ReqKind>
+  | InstanceMsgAckRes<ReqKind>
+  ;
 
 /** Controller responses (to INTERNAL instance requests) */
 
