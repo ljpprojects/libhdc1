@@ -54,7 +54,7 @@ export const readContainer1 = (arr: Uint8Array): {
   const saveLen = view.getUint32(12);
   const headerLen = view.getUint16(16);
   const data1Len = view.getUint16(18);
-  const data1 = arr.slice(20, data1Len);
+  const data1 = arr.slice(20, 20 + data1Len);
   const save = arr.slice(headerLen);
 
   return {
