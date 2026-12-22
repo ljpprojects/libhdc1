@@ -34,7 +34,7 @@ export type InstanceGenBuyabilityRes = {
 
 // Acknowledgments are separate message kinds
 
-export type InstanceMessageRes<ReqKind> =
+export type InstanceMessageRes =
   | InstancePassiveIncRes
   | InstanceActiveIncRes
   | InstancePriceIncRes
