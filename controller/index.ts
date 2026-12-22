@@ -32,30 +32,18 @@ export type InstanceGenBuyabilityRes = {
 
 // ControllerGenBuyabilityRstMsg has no specialised response, it will just be acknowledged
 
-export type InstanceMsgIgnoredRes<ReqKind> = {
-  kind: "msgignored",
-  ignored: ReqKind,
-  reason: MsgIgnoredReason,
-};
+// Acknowledgments are separate message kinds
 
-export type InstanceMsgAckRes<ReqKind> = {
-  kind: "ack",
-  acknowledged: ReqKind,
-};
-
-export type InstanceMessageRes<ReqKind>
-  = InstancePassiveIncRes
+export type InstanceMessageRes<ReqKind> =
+  | InstancePassiveIncRes
   | InstanceActiveIncRes
   | InstancePriceIncRes
   | InstanceGenPriceRes
-  | InstanceGenBuyabilityRes
-  | InstanceMsgIgnoredRes<ReqKind>
-  | InstanceMsgAckRes<ReqKind>
-  ;
+  | InstanceGenBuyabilityRes;
 
 /** Controller responses (to INTERNAL instance requests) */
 
-// TODO: DMMS
+// TODO: D&MMS
 
 export type ControllerDMMSRateAdjRes = {
   kind: "dmsrateadj",
@@ -104,16 +92,10 @@ export type ControllerSettingsRes = {
   newSettings: HDC1Settings,
 };
 
-export type ControllerPingAckRes = {
-  kind: "pingack",
-};
-
 export type ControllerMessageRes
   = ControllerPlaytimeRes
   | ControllerRngRes
   | ControllerGenIncreaseRes
   | ControllerGenBuyabilityRes
   | ControllerNotifRouteRes
-  | ControllerSettingsRes
-  | ControllerPingAckRes
-  ;
+  | ControllerSettingsRes;

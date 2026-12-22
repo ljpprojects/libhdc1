@@ -1,7 +1,11 @@
 import {HDC1Settings} from "..";
 import {createContainer1, readContainer1} from "./container/1";
 
+type IntDigit = "1" | "2" | "3" | "4" | "5" | "6" | "7" | "8" | "9" | "0";
+type Integer4Digits = `${IntDigit}${IntDigit}${IntDigit}${IntDigit}`;
+
 export type HDC3Dot1LoanData = {
+  id: `L${Integer4Digits}`,
   name: string,
   creation: number,
   period: number, // Number of payment periods, duration must be calculated
@@ -22,6 +26,7 @@ export type HDC3Dot1LoanData = {
 };
 
 export type HDC3Dot1OverdraftData = {
+  id: `O${Integer4Digits}`,
   name: string,
   overdraftTime: number,
   period: number, // Number of payment periods, duration must be calculated
@@ -42,6 +47,7 @@ export type HDC3Dot1OverdraftData = {
 };
 
 export type HDC3Dot1SavingsData = {
+  id: `S${Integer4Digits}`,
   name: string,
   creation: number,
   balance: number,
@@ -54,6 +60,8 @@ export type HDC3Dot1SavingsData = {
   totalInterest: number, // Total interest earnt on the account
   fixedInterest: number | null,
 };
+
+type DebtId = HDC3Dot1LoanData["id"] | HDC3Dot1OverdraftData["id"];
 
 /**
  * Edition 3.1 saves, with D&MMS and playtime clock
@@ -113,6 +121,11 @@ export type HDC3Dot1SaveData = {
     rate: number, // Interest rate
     lastAdj: number, // Playtime clock value of time of last rate adjustment
     purchaseValue: number, // Total value of purchases from lastAdj to load
+
+    autopaymentShares: {
+      debt: DebtId,
+      share: number, // As a percentage of income
+    }[],
   }
 };
 
